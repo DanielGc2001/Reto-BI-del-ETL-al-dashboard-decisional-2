@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Wireframe · Clima & Destinos Ecuador</title>
+<style>
+  body{margin:0;background:#fff;font-family:"Segoe UI",system-ui,sans-serif;color:#333}
+  .w{width:1200px;padding:24px;box-sizing:border-box}
+  h1{font-size:18px;margin:0 0 4px} .sub{font-size:12px;color:#777;margin-bottom:14px}
+  .g{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+  .b{border:2px dashed #9aa5b1;border-radius:10px;padding:10px;font-size:12px;background:#fafbfc;box-sizing:border-box;position:relative}
+  .b b{display:block;font-size:13px;color:#222;margin-bottom:4px}
+  .q{color:#6b7280;font-style:italic}
+  .n{position:absolute;top:-10px;left:-10px;background:#0f3d5e;color:#fff;border-radius:50%;width:22px;height:22px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .hd{background:#e6edf3;border-style:solid}
+  .bar{height:9px;background:#cfd6de;border-radius:3px;margin:4px 0}
+  .s1{grid-column:span 1}.s2{grid-column:span 2}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s12{grid-column:span 12}.s3{grid-column:span 3}.s8{grid-column:span 8}.s6{grid-column:span 6}
+  .ph{height:120px;border:1px solid #d5dbe2;border-radius:6px;background:repeating-linear-gradient(45deg,#f1f3f5,#f1f3f5 6px,#fafbfc 6px,#fafbfc 12px);margin-top:6px}
+  .chip{display:inline-block;border:1px solid #9aa5b1;border-radius:99px;padding:1px 8px;margin:2px;font-size:11px}
+</style></head><body><div class="w">
+<h1>Wireframe inicial · «Clima &amp; Destinos Ecuador»</h1>
+<div class="sub">Baja fidelidad. Cada bloque indica la pregunta analítica que responde (principio: ningún componente sin pregunta). Escritorio 12 columnas; en móvil todo se apila en 1 columna.</div>
+<div class="g">
+  <div class="b hd s12"><span class="n">1</span><b>Encabezado</b>Problema de negocio · escenario activo · periodo climático · última actualización (fecha_carga)</div>
+  <div class="b s12"><span class="n">2</span><b>Barra de filtros (fija)</b>
+    Escenario [E1 Base | E2 Altera | E3 Conserva] &nbsp; Región <span class="chip">Andes</span><span class="chip">Costa</span><span class="chip">Amazonía</span><span class="chip">Galápagos</span> &nbsp; Clase <span class="chip">Recomendado</span><span class="chip">Aceptable</span><span class="chip">No recom.</span> &nbsp; [Buscar destino] &nbsp; [↺ Restablecer]<br>
+    Migas: Ecuador › Región (drill-down / roll-up) · etiquetas de filtros activos</div>
+  <div class="b s2"><span class="n">3</span><b>KPI 1</b>Destinos evaluados</div>
+  <div class="b s2"><b>KPI 2</b>Recomendados</div>
+  <div class="b s2"><b>KPI 3</b>Tasa de recomendación</div>
+  <div class="b s2"><b>KPI 4</b>Indicador medio</div>
+  <div class="b s2"><b>KPI 5</b>Variación vs. base</div>
+  <div class="b s2"><b>KPI 6</b>Principal restricción</div>
+  <div class="b s7"><span class="n">4</span><b>Ranking de destinos (barras ordenadas)</b><span class="q">¿Qué destinos priorizar?</span>
+    <div class="bar" style="width:90%"></div><div class="bar" style="width:82%"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:55%"></div><div class="bar" style="width:40%"></div></div>
+  <div class="b s5"><span class="n">5</span><b>Dispersión temperatura × lluvia + zona de la regla</b><span class="q">¿Qué condición explica la clasificación?</span><div class="ph" style="height:70px"></div></div>
+  <div class="b s5"><span class="n">6</span><b>Composición por región (barras apiladas)</b><span class="q">¿Dónde se concentran los recomendados? Clic = drill-down</span><div class="ph" style="height:80px"></div></div>
+  <div class="b s7"><span class="n">7</span><b>Estacionalidad (líneas temporales, Año/Trimestre/Mes)</b><span class="q">¿En qué meses se superan los umbrales?</span><div class="ph" style="height:80px"></div></div>
+  <div class="b s12"><span class="n">8</span><b>Comparación de escenarios</b><span class="q">¿Qué entra, sale o cambia de posición? ¿El duplicado altera algo?</span>
+    <div class="g" style="margin-top:6px"><div class="b s4">Clases por escenario (E1/E2/E3, lado a lado, sin sumar) + control de integridad (filas, destinos)</div><div class="b s8">Selector E2 / E3 · cifras (afectados, recomendados base→variante) · dumbbell indicador base vs variante · tabla de destinos afectados con valores que explican el cambio</div></div></div>
+  <div class="b s12"><span class="n">9</span><b>Simulador de decisiones</b><span class="q">¿Qué pasa si cambian los umbrales?</span>
+    <div class="g" style="margin-top:6px"><div class="b s4">Escenario ▾ · slider T mín · slider T máx · slider lluvia máx · peso T · [↺ Valores originales] · aviso «solo lectura»</div><div class="b s8">Selección original vs simulada · Δ indicador · dispersión con umbrales simulados y originales · listas Entran / Salen · tabla de cambios</div></div></div>
+  <div class="b s12"><span class="n">10</span><b>Tabla de detalle</b>Prioridad · Destino · Región · Temp · Lluvia · Indicador · Clasificación · Brecha al umbral · Δ vs base (ordenable; clic en fila → panel de detalle del destino con estacionalidad y 3 escenarios)</div>
+  <div class="b s12"><span class="n">11</span><b>Hallazgos analíticos y acción recomendada</b>Tarjetas: situación · valores · evidencia · limitación &nbsp;|&nbsp; Acción: qué, quién, evidencia</div>
+</div></div></body></html>

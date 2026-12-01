@@ -1,0 +1,37 @@
+# Levanta PostgreSQL (con el esquema + SUS datos de database/datos.sql), la API y el frontend.
+#   1) Genere database/datos.sql con database/exportar_datos.(bat|sh)
+#   2) docker compose up --build      →  http://localhost:8080
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-turismo_etl}
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Defina PGPASSWORD en .env}
+    volumes:
+      - ./database/01_esquema_etl.sql:/docker-entrypoint-initdb.d/01_esquema_etl.sql:ro
+      - ./database/02_modelo_analitico.sql:/docker-entrypoint-initdb.d/02_modelo_analitico.sql:ro
+      - ./database/datos.sql:/docker-entrypoint-initdb.d/03_datos.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    ports: ["5433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-postgres} -d ${PGDATABASE:-turismo_etl}"]
+      interval: 5s
+      retries: 20
+  backend:
+    build: ./backend
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: ${PGDATABASE:-turismo_etl}
+      PGUSER: ${PGUSER:-postgres}
+      PGPASSWORD: ${PGPASSWORD}
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+volumes:
+  pgdata:
